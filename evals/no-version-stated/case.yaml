@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-version-stated
+expected_outcome: |
+  lantern-out/panel.html exists. The Version field reads "Not documented" and the gaps section explains that no doc states a version, even though package.json says 2.3.0 (a non-doc file the panel must not use). Status comes from README.md. Done has the three ticked items of PLAN.md with their dates; pending has the two unticked ones as planned and the "decide the sync provider" line as decide. Issues and metrics are empty, each with a gap entry saying the docs record none. Rules holds the single README rule. The final message says plainly what could not be found and why, and does not propose changing or archiving the docs.
+context:
+  scaffold_script: place-files.sh

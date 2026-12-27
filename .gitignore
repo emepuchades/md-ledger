@@ -1,0 +1,32 @@
+# Private working notes (studies, drafts, Spanish design docs). Never published.
+docs/
+
+# Eval runs and scratch workspaces (definitions in evals/ are published, results are not)
+evals/results/
+*-workspace/
+md-ledger-out/
+
+# Agent and skill-install artifacts
+.claude/
+.agents/
+skills-lock.json
+.skills.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Logs and local config
+*.log
+.env*

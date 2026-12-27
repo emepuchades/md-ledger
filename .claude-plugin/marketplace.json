@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "md-ledger",
+  "owner": {
+    "name": "emepuchades",
+    "url": "https://github.com/emepuchades"
+  },
+  "description": "Install md-ledger as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "md-ledger",
+      "source": "./",
+      "description": "Builds a read-only, source-traced HTML panel of a project's state from its Markdown docs: done, pending, known issues, measurements and rules.",
+      "license": "MIT",
+      "keywords": ["markdown", "docs", "project-status", "dashboard", "changelog", "read-only"]
+    }
+  ]
+}

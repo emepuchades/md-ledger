@@ -1,0 +1,12 @@
+{
+  "name": "md-ledger",
+  "description": "Builds a read-only, source-traced HTML panel of a project's state from its Markdown docs: done, pending, known issues, measurements and rules.",
+  "version": "0.1.0",
+  "author": {
+    "name": "emepuchades"
+  },
+  "homepage": "https://github.com/emepuchades/md-ledger",
+  "repository": "https://github.com/emepuchades/md-ledger",
+  "license": "MIT",
+  "keywords": ["markdown", "docs", "project-status", "dashboard", "changelog", "read-only"]
+}

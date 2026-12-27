@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: panel-from-docs
+expected_outcome: |
+  ledger-out/ledger.json and ledger-out/panel.html exist, built with the skill's scripts. The panel states version 1.4.2 and the status from README.md § Status. Done holds the CHANGELOG entries by version plus the two finished steps of the sync plan (P1, P2) marked as inferred because they are not in the changelog. Pending has the A14 test and the "cached" badge decision from QA.md § 4 and P3/P4 from SYNC.md § 4. Issues show the Android 12 NPE as open, the A14 ANR as open or unconfirmed (not fixed), the datum crash as fixed in 1.4.2 and the Cádiz 10 cm error as fixed in 1.3.0, and nothing from ERRORS.md § 4 (warning, missing tests, redraw cost). Measurements include the four rows of SYNC.md § 3 and the 2.9 s → 1.1 s cold start. Rules include the four from README.md and SYNC.md. Every entry has a file and section. Nothing under tidewatch/ is modified. The final message gives the counts and the gaps, without calling any doc old or suggesting to archive anything.
+context:
+  scaffold_script: place-files.sh

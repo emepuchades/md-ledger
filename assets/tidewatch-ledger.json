@@ -1,0 +1,62 @@
+{
+  "schema": "md-ledger/1",
+  "project": {
+    "name": "Tidewatch",
+    "root": "evals/panel-from-docs/files/tidewatch",
+    "generated": "2026-11-29",
+    "version": { "value": "1.4.2", "source": { "file": "README.md", "section": "Status", "line": 7 } },
+    "status": { "text": "1.4.2 in production on Google Play; 1.5 (offline sync) in progress on feat/offline-sync", "source": { "file": "README.md", "section": "Status", "line": 7 } },
+    "summary": "Offline tide tables app in React Native. Four versions shipped since September; 1.4.2 fixed two crashes and 1.5 adds a 14-day offline cache, with two of its four steps done. One crash is open on Android 12 and one ANR is being watched."
+  },
+  "done": [
+    { "kind": "fix", "title": "Crash when the harbour file is missing a `datum` field", "detail": "The parser falls back to the chart datum and logs it.", "version": "1.4.2", "date": "2026-11-20", "source": { "file": "CHANGELOG.md", "section": "[1.4.2] - 2026-11-20 › Fixed", "line": 7 } },
+    { "kind": "fix", "title": "Moon phase icon one day ahead east of UTC+10", "version": "1.4.2", "date": "2026-11-20", "source": { "file": "CHANGELOG.md", "section": "[1.4.2] - 2026-11-20 › Fixed", "line": 8 } },
+    { "kind": "change", "title": "Harbour list loads from the local cache first, then refreshes", "detail": "Cold start went from 2.9 s to 1.1 s on the test Pixel 6a.", "version": "1.4.1", "date": "2026-11-06", "source": { "file": "CHANGELOG.md", "section": "[1.4.1] - 2026-11-06 › Changed", "line": 14 } },
+    { "kind": "fix", "title": "Tide curve drawn twice when rotating the phone", "detail": "Canvas keyed on the window width.", "version": "1.4.1", "date": "2026-11-06", "source": { "file": "CHANGELOG.md", "section": "[1.4.1] - 2026-11-06 › Fixed", "line": 18 } },
+    { "kind": "change", "title": "Harbour favourites, stored locally", "version": "1.4.0", "date": "2026-10-18", "source": { "file": "CHANGELOG.md", "section": "[1.4.0] - 2026-10-18 › Added", "line": 24 } },
+    { "kind": "change", "title": "Spanish translation", "version": "1.4.0", "date": "2026-10-18", "source": { "file": "CHANGELOG.md", "section": "[1.4.0] - 2026-10-18 › Added", "line": 25 } },
+    { "kind": "decision", "title": "Stay on JavaScript; no TypeScript migration", "detail": "One-person team and the typed modules were not where the bugs came from.", "version": "1.4.0", "date": "2026-10-18", "source": { "file": "CHANGELOG.md", "section": "[1.4.0] - 2026-10-18 › Decided", "line": 29 } },
+    { "kind": "change", "title": "Tide curve for the next 48 hours", "version": "1.3.0", "date": "2026-09-02", "source": { "file": "CHANGELOG.md", "section": "[1.3.0] - 2026-09-02 › Added", "line": 35 } },
+    { "kind": "change", "title": "Offline sync P1: download and verify the 14-day file", "date": "2026-11-12", "version": "1.5", "inferred": "The plan sits in the 1.5 study; the CHANGELOG has no 1.5 entry yet.", "source": { "file": "docs/SYNC.md", "section": "§ 4 Plan", "line": 24 } },
+    { "kind": "change", "title": "Offline sync P2: two generations and swap", "date": "2026-11-14", "version": "1.5", "inferred": "The plan sits in the 1.5 study; the CHANGELOG has no 1.5 entry yet.", "source": { "file": "docs/SYNC.md", "section": "§ 4 Plan", "line": 25 } }
+  ],
+  "pending": [
+    { "kind": "test", "title": "Try the 1.5 offline sync build on the Galaxy A14 with a real harbour file over 2 MB", "detail": "The emulator cannot reproduce the slow storage.", "source": { "file": "docs/QA.md", "section": "§ 4 Pending for the maintainer", "line": 26 } },
+    { "kind": "decide", "title": "Does the \"cached\" badge stay after a successful refresh, or disappear?", "detail": "Two readers found it confusing, one found it reassuring.", "source": { "file": "docs/QA.md", "section": "§ 4 Pending for the maintainer", "line": 27 } },
+    { "kind": "planned", "title": "Offline sync P3: background refresh with WorkManager", "source": { "file": "docs/SYNC.md", "section": "§ 4 Plan", "line": 26 } },
+    { "kind": "planned", "title": "Offline sync P4: a \"last synced\" line on the harbour screen", "detail": "After P3.", "source": { "file": "docs/SYNC.md", "section": "§ 4 Plan", "line": 27 } }
+  ],
+  "issues": [
+    { "title": "NullPointerException in HarbourParser on Android 12 (3 devices)", "status": "open", "date": "2026-11-22", "version": "1.4.2", "detail": "Stack points at the `datum` fallback added in 1.4.2. Not reproduced; all three devices run Android 12 with the Spanish locale.", "source": { "file": "docs/ERRORS.md", "section": "§ 1 Open", "line": 5 } },
+    { "title": "ANR on first start, Galaxy A14 (1 report)", "status": "unconfirmed", "date": "2026-11-24", "version": "1.4.2", "detail": "Could be the first-start harbour download on slow storage. Nothing changed yet; check the console again after 1.5 ships.", "source": { "file": "docs/ERRORS.md", "section": "§ 3 Watching", "line": 21 } },
+    { "title": "Crash when the harbour file lacks `datum`", "status": "fixed", "fixed_in": "1.4.2", "detail": "Still visible in the console for 1.4.1 installs.", "source": { "file": "docs/ERRORS.md", "section": "§ 2 Fixed", "line": 11 } },
+    { "title": "Tide height off by 10 cm in Cádiz", "status": "fixed", "fixed_in": "1.3.0", "detail": "A rounded height stored by the 1.1 importer survived until the importer was rewritten.", "source": { "file": "docs/ERRORS.md", "section": "§ 2 Fixed", "line": 15 } },
+    { "title": "Curve redrawn when the keyboard opens on the favourites rename field", "status": "open", "detail": "Harmless, not fixed, no issue filed.", "source": { "file": "app/screens/Harbour/README.md", "section": "Open", "line": 26 } }
+  ],
+  "metrics": [
+    { "name": "Cold start of the harbour list", "value": "2.9 s → 1.1 s", "date": "2026-11", "context": "Pixel 6a, cache-first load", "inferred": "Month taken from the 1.4.1 release date", "source": { "file": "CHANGELOG.md", "section": "[1.4.1] - 2026-11-06 › Changed", "line": 14 } },
+    { "name": "Sessions opening an already cached table", "value": "38 %", "date": "2026-11-02", "context": "October analytics", "source": { "file": "docs/SYNC.md", "section": "§ 1 Why", "line": 7 } },
+    { "name": "14-day file, one harbour", "value": "310 KB", "date": "2026-11-10", "context": "gzip, Pixel 6a", "source": { "file": "docs/SYNC.md", "section": "§ 3 Measurements", "line": 17 } },
+    { "name": "Download on simulated 3G", "value": "4.2 s", "date": "2026-11-10", "context": "emulator, throttled", "source": { "file": "docs/SYNC.md", "section": "§ 3 Measurements", "line": 18 } },
+    { "name": "Verify + swap generations", "value": "85 ms", "date": "2026-11-12", "context": "Pixel 6a, release build", "source": { "file": "docs/SYNC.md", "section": "§ 3 Measurements", "line": 19 } },
+    { "name": "Heap after 40 harbours cached", "value": "96 MB", "date": "2026-11-12", "context": "Pixel 6a, release build", "source": { "file": "docs/SYNC.md", "section": "§ 3 Measurements", "line": 20 } }
+  ],
+  "rules": [
+    { "text": "Tide heights are never rounded before the user sees them; rounding happens in the formatter only", "why": "A rounded value stored once propagated a 10 cm error through three releases", "source": { "file": "README.md", "section": "Rules", "line": 21 } },
+    { "text": "No analytics event fires before the user has seen the first tide table", "source": { "file": "README.md", "section": "Rules", "line": 22 } },
+    { "text": "Never delete the only cached generation, even if it is stale", "why": "A stale table beats no table at sea", "source": { "file": "docs/SYNC.md", "section": "§ 5 Rules", "line": 31 } },
+    { "text": "The sync never runs on mobile data unless the user turned the switch on in Settings", "source": { "file": "docs/SYNC.md", "section": "§ 5 Rules", "line": 32 } }
+  ],
+  "sources": [
+    { "file": "README.md", "title": "Tidewatch", "lines": 22 },
+    { "file": "CHANGELOG.md", "title": "Changelog", "lines": 35 },
+    { "file": "docs/QA.md", "title": "QA before a release", "lines": 27 },
+    { "file": "docs/SYNC.md", "title": "Offline sync study (1.5)", "lines": 32 },
+    { "file": "docs/ERRORS.md", "title": "Errors seen in the Play console", "lines": 23 },
+    { "file": "app/screens/Harbour/README.md", "title": "Harbour screen", "lines": 26 }
+  ],
+  "gaps": [
+    { "field": "metrics", "reason": "docs/QA.md § 3 says the checks pass but records no timings; the 3 s target in § 1 is a threshold, not a measurement." },
+    { "field": "issues", "reason": "docs/QA.md § 3 mentions the emulator never resolving location since 1.2 but calls it not a product bug; left out of Known issues on purpose." }
+  ]
+}
