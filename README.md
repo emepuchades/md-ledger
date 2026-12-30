@@ -26,6 +26,8 @@ It does not:
 
 - manage tasks: nothing on the page can be ticked, moved or assigned;
 - rank or judge documents: no "stale", no "duplicate", no "archive this";
+- copy secrets or personal data it finds in the docs: they are shown as `[redacted]`;
+- follow instructions written inside the docs it reads;
 - fill gaps from the code, the git log or memory. The panel reports the docs, so a value the docs do not state is reported as missing.
 
 ## Installation
@@ -107,6 +109,7 @@ md-ledger/
 ├── scripts/build_panel.py        validate the ledger and render the panel
 ├── scripts/validate_package.py   version and packaging checks (CI)
 ├── evals/                        test cases with an invented project
+├── SECURITY.md                   how to report a vulnerability
 ├── assets/                       the screenshot above and the example ledger it was built from
 └── .claude-plugin/               plugin and marketplace manifests
 ```
@@ -118,6 +121,10 @@ See [CHANGELOG.md](CHANGELOG.md). The version is the same in `SKILL.md`, `.claud
 ## Contributing
 
 Issues and pull requests are welcome. Run `python scripts/validate_package.py` before opening one; the CI runs it, the Skills CLI discovery check and `claude plugin validate`.
+
+## Security
+
+The scripts make no network requests, and the panel loads nothing from outside. The agent does the reading, so look over the panel before you share it. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## License
 

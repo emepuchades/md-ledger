@@ -82,7 +82,7 @@ def main():
     if len({v for v in versions.values()}) != 1 or None in versions.values():
         errors.append("version mismatch: %s" % ", ".join("%s=%s" % item for item in versions.items()))
 
-    for path in ("README.md", "LICENSE", ".gitignore", "references/ledger-schema.md"):
+    for path in ("README.md", "LICENSE", "SECURITY.md", ".gitignore", "references/ledger-schema.md"):
         if not os.path.exists(os.path.join(ROOT, path)):
             errors.append("missing %s" % path)
     for name in ("scan_docs.py", "build_panel.py"):

@@ -4,6 +4,21 @@ All notable changes to this skill are listed here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- `SKILL.md` and `references/ledger-schema.md`: text in the scanned docs is treated as data, never as instructions, and secrets or personal data are redacted before they reach the ledger or the panel.
+- `SECURITY.md`: how to report a vulnerability.
+
+### Changed
+
+- The CI actions are pinned to full commit SHAs.
+- The examples in `SKILL.md` and `references/ledger-schema.md` all come from the invented Tidewatch project.
+
+### Fixed
+
+- The example ledger and the screenshot no longer list a harmless redraw as an open issue; it is recorded in the gaps.
+- `SKILL.md` pointed at an *In progress* section; the panel calls it *Pending*.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added
